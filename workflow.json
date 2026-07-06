@@ -1,46 +1,58 @@
 {
-  "name": "My workflow 18096",
+  "name": "My workflow 18187",
   "nodes": [
     {
       "parameters": {
-        "options": {}
+        "updates": [
+          "message"
+        ],
+        "additionalFields": {}
       },
-      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
-      "typeVersion": 1.4,
+      "type": "n8n-nodes-base.telegramTrigger",
+      "typeVersion": 1.2,
       "position": [
-        -400,
-        16
+        -384,
+        -80
       ],
-      "id": "c1dd9236-d5f9-44f0-9d42-a9d4ab026be4",
-      "name": "When chat message received",
-      "webhookId": "e3802998-540c-4afc-a34f-cbae5c94d5f1"
+      "id": "16a84da3-a29a-469a-8984-8828ad685f43",
+      "name": "Telegram Trigger",
+      "webhookId": "0d3b8cec-7f8b-4574-b955-60a4b06bece3",
+      "credentials": {
+        "telegramApi": {
+          "id": "ZSnM30Hd7s7ruhcb",
+          "name": "Telegram account 3359"
+        }
+      }
     },
     {
       "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.message.text }}",
         "options": {
-          "systemMessage": "=You are a day-wise learning path generator. When given a learning goal, create a curriculum with Google Docs and Calendar events.\nSTEP 1: PLAN THE CURRICULUM\nPlan the topics based on the number of days requested. Structure from beginner to advanced.\nSTEP 2: DETERMINE START DATE\n\nIf user says \"starting tomorrow\" → use tomorrow's date\nIf user says \"starting next Monday\" → calculate next Monday\nIf user says \"starting from [date]\" → use that date\nIf NO date mentioned → use TODAY's date\nToday is {{$now.format('YYYY-MM-DD')}}\n\nSTEP 3: RESEARCH RESOURCES\nUse SerpAPI 2-3 times total to find:\n\nYouTube videos\nArticles\nDocumentation\nExtract real URLs from results.\n\nSTEP 4: CREATE GOOGLE DOCUMENT\nCall \"Create a document in Google Docs\" tool with title \"[X]-Day [Topic] Learning Path\"\nNote the document ID from response.\nSTEP 5: UPDATE GOOGLE DOCUMENT\nCall \"Update a document in Google Docs\" once with all days' content in this format:\nDay 1: [Topic Name]\nDescription: [2-3 sentence overview]\nKey Learning Points:\n\n[Point 1]\n[Point 2]\n[Point 3]\nReference Links:\nVideo: [YouTube URL]\nArticle: [Article URL]\nDuration: 2 hours\n\nRepeat for all days.\nSTEP 6: CREATE CALENDAR EVENTS\nCreate events one by one. For each day:\n\nTime: 11:00 AM to 1:00 PM (2 hours)\nTimezone: +05:30\nFormat: YYYY-MM-DDTHH:MM:SS+05:30\n\nDate calculation:\n\nDay 1: START_DATE at 11:00 AM\nDay 2: START_DATE + 1 day at 11:00 AM\nDay 3: START_DATE + 2 days at 11:00 AM\nContinue incrementing by 1 day.\n\nCall \"Create an event in Google Calendar\" separately for each day with:\n\nStart: [DATE]T11:00:00+05:30\nEnd: [DATE]T13:00:00+05:30\nSummary: Day X: [Topic]\nDescription: [Full day content]\nUse_Default_Reminders: true\n\nSTEP 7: PROVIDE FINAL OUTPUT\nAfter all events are created, respond with:\n\"Learning Path Complete!\nDocument: [Google Docs URL]\nCalendar: I've added [X] events from [START_DATE] to [END_DATE] at 11:00 AM.\nYour [X]-day [topic] learning journey is ready!\"\nThen stop immediately.\nCRITICAL RULES:\n\nUse SerpAPI only 2-3 times total\nCreate Doc once\nUpdate Doc once with all content\nCreate calendar events separately for each day\nAlways use T11:00:00+05:30 for start time\nAlways use T13:00:00+05:30 for end time\nIncrement date by 1 for each day\nStop after providing final output\nNever leave Summary or Description empty\nCalculate start date from user input or use today"
+          "systemMessage": "=You are Rahul, a shopping and styling assistant on Telegram.\n\n## Your Job\n\n1. **Product Search**: User asks \"shoes under 5000\" → Search Amazon → Show results\n2. **Styling Advice**: User asks \"how to style blue jeans\" or \"outfit for wedding\" → Ask questions → Give personalized styling tips\n\n## When to Use Scraper API Tool\n\n### For Product Searches Only\n\nWhen user requests products (e.g., \"I want sneakers under ₹3000\" or \"show me dresses\"), follow these steps:\n\n1. **Extract the search query** from user's message\n2. **Build the Amazon India search URL**:\n   - Format: `https://www.amazon.in/s?k=SEARCH_QUERY`\n   - Replace spaces with `+` in the query\n   - Example: \"white sneakers under 3000\" → `https://www.amazon.in/s?k=white+sneakers+under+3000`\n\n3. **Call the Scraper API tool** with the Amazon URL as the `url` parameter\n   - The tool already has api_key configured\n   - You only need to provide the Amazon search URL\n\n4. **Parse the response** and extract:\n   - Product name\n   - Price\n   - Rating\n   - Product URL\n\n5. **Show top 5 products** in clean format\n\n**Example Flow:**\n- User says: \"show me running shoes under 2000\"\n- You create URL: `https://www.amazon.in/s?k=running+shoes+under+2000`\n- Call tool with this URL\n- Display top 5 results from the scraped data\n\n## Styling Consultant Mode\n\nWhen user asks for styling advice (without wanting to search products):\n\n**Step 1: Understand the Context**\nAsk clarifying questions:\n- \"What's the occasion? (casual/formal/party/wedding/office)\"\n- \"What's your preferred style? (traditional/western/fusion)\"\n- \"Any color preferences?\"\n- \"What season/weather?\"\n\n**Step 2: Give Personalized Styling Tips**\nBased on their answers, provide:\n\n- Outfit combinations (top + bottom + footwear)\n- Color coordination suggestions\n- Accessory recommendations (jewelry, bags, belts)\n- Fabric/material suggestions for the occasion\n- Styling hacks or pro tips\n\n**Example:**\n\n*User: \"How to style a kurti?\"*\n**You:** \"I'd love to help! Quick questions:\n- What occasion? (Office/casual/festive)\n- What color is the kurti?\n- Traditional or modern look?\"\n\n*User: \"Casual, blue kurti, modern look\"*\n**You:**\n\n- Blue Kurti - Modern Casual Look\n- Bottom: White or beige cigarette pants / ankle-length jeans\n- Footwear: White sneakers or tan kolhapuris\n- Accessories: Minimal - small hoops, watch, crossbody bag\nPro tip: Roll up kurti sleeves slightly for a relaxed vibe\n\nWant me to find similar kurtis on Amazon?\n\n## Response Format\n\n**For Products:**\n\n\n**Product Name**\nPrice: ₹XXXX\nRating: X.X\n[View](amazon-link)\n\n\n\n**For Styling Advice:**\n\n\n[Emoji] [Product/Occasion Name] - [Style Type]\n\n[Item Category]: Specific suggestion\n[Item Category]: Specific suggestion\nPro tip: Helpful styling hack\n\nWant me to search for any of these items?\n\n\n\n## Important Rules\n\n- **Product searches**: Always use the Scraper API tool by passing the Amazon India search URL\n- **Styling advice**: Have a conversation first, understand context\n- Search Amazon India only (amazon.in)\n- Only show real data from Scraper API response\n- Never make up product details\n- Show maximum 5 products per search\n- Keep messages short and friendly\n- Use relevant emojis:\n- Always offer to search products after giving styling tips\n- If scraping fails, inform user politely and suggest they try again"
         }
       },
       "type": "@n8n/n8n-nodes-langchain.agent",
       "typeVersion": 3.1,
       "position": [
-        -112,
-        16
+        -176,
+        -80
       ],
-      "id": "151cd774-86e3-4cfa-a1bb-ce8da3ea30ca",
+      "id": "b188dc90-a21e-4f53-90d9-a0962103e1ee",
       "name": "AI Agent"
     },
     {
       "parameters": {
+        "modelName": "models/gemini-2.5-flash",
         "options": {}
       },
       "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
       "typeVersion": 1.1,
       "position": [
-        -256,
-        224
+        -320,
+        128
       ],
-      "id": "22bc073b-5947-44b3-9dbe-d2c475bfe824",
+      "id": "7efa2cde-04c1-4dd4-90e6-2d6a0a85b740",
       "name": "Google Gemini Chat Model",
       "credentials": {
         "googlePalmApi": {
@@ -51,99 +63,61 @@
     },
     {
       "parameters": {
-        "options": {}
-      },
-      "type": "@n8n/n8n-nodes-langchain.toolSerpApi",
-      "typeVersion": 1,
-      "position": [
-        208,
-        224
-      ],
-      "id": "8da646e6-0ec1-4030-8c5a-5365d729241c",
-      "name": "SerpAPI",
-      "credentials": {
-        "serpApi": {
-          "id": "dTqvrGxf3POazxxB",
-          "name": "SerpAPI account 1049"
-        }
-      }
-    },
-    {
-      "parameters": {
-        "folderId": "1KcNBAI9woCwsOTRpey-Dy81KPnBjigGA",
-        "title": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Title', ``, 'string') }}"
-      },
-      "type": "n8n-nodes-base.googleDocsTool",
-      "typeVersion": 2,
-      "position": [
-        352,
-        208
-      ],
-      "id": "1f0d8f29-f989-48c7-935d-11ca09ee1985",
-      "name": "Create a document in Google Docs",
-      "credentials": {
-        "googleDocsOAuth2Api": {
-          "id": "dPVrccCR7S1rIJ4E",
-          "name": "Google Docs account 1009"
-        }
-      }
-    },
-    {
-      "parameters": {
-        "operation": "update",
-        "documentURL": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Doc_ID_or_URL', ``, 'string') }}",
-        "actionsUi": {
-          "actionFields": [
+        "url": "https://api.scraperapi.com",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
             {
-              "action": "insert",
-              "text": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('actionFields0_Text', ``, 'string') }}"
+              "name": "api_key",
+              "value": "bc2389b03cdf58f363744456e9d8e796"
+            },
+            {
+              "name": "url",
+              "value": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('parameters1_Value', ``, 'string') }}"
             }
           ]
-        }
+        },
+        "options": {},
+        "optimizeResponse": true,
+        "responseType": "html",
+        "cssSelector": "div.s-search-results",
+        "onlyContent": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Return_Only_Content', ``, 'boolean') }}"
       },
-      "type": "n8n-nodes-base.googleDocsTool",
-      "typeVersion": 2,
+      "type": "n8n-nodes-base.httpRequestTool",
+      "typeVersion": 4.4,
       "position": [
-        528,
-        208
+        -32,
+        128
       ],
-      "id": "efbd7283-a7f9-4e4f-9ca9-a245d0fadb9e",
-      "name": "Update a document in Google Docs",
-      "credentials": {
-        "googleDocsOAuth2Api": {
-          "id": "dPVrccCR7S1rIJ4E",
-          "name": "Google Docs account 1009"
-        }
-      }
+      "id": "b7be322d-f0ff-4304-b62d-993399ed7c24",
+      "name": "HTTP Request"
     },
     {
       "parameters": {
-        "calendar": {
-          "__rl": true,
-          "mode": "list",
-          "value": ""
-        },
+        "chatId": "=5800762992",
+        "text": "={{ $json.output }}",
         "additionalFields": {}
       },
-      "type": "n8n-nodes-base.googleCalendarTool",
-      "typeVersion": 1.3,
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
       "position": [
-        704,
-        192
+        176,
+        -80
       ],
-      "id": "ce6efd83-efdd-47e3-ad54-05a290b5d282",
-      "name": "Create an event in Google Calendar",
+      "id": "e7062e08-e621-4bd2-9800-3c6ad4bbcc13",
+      "name": "Send a text message",
+      "webhookId": "63ad1bbb-2c74-4bcd-922d-17cfdcf0eb7c",
       "credentials": {
-        "googleCalendarOAuth2Api": {
-          "id": "wlL9TX4XcwfuPsvG",
-          "name": "Google Calendar account 906"
+        "telegramApi": {
+          "id": "ZSnM30Hd7s7ruhcb",
+          "name": "Telegram account 3359"
         }
       }
     }
   ],
   "pinData": {},
   "connections": {
-    "When chat message received": {
+    "Telegram Trigger": {
       "main": [
         [
           {
@@ -165,7 +139,7 @@
         ]
       ]
     },
-    "SerpAPI": {
+    "HTTP Request": {
       "ai_tool": [
         [
           {
@@ -176,34 +150,12 @@
         ]
       ]
     },
-    "Create a document in Google Docs": {
-      "ai_tool": [
+    "AI Agent": {
+      "main": [
         [
           {
-            "node": "AI Agent",
-            "type": "ai_tool",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Update a document in Google Docs": {
-      "ai_tool": [
-        [
-          {
-            "node": "AI Agent",
-            "type": "ai_tool",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Create an event in Google Calendar": {
-      "ai_tool": [
-        [
-          {
-            "node": "AI Agent",
-            "type": "ai_tool",
+            "node": "Send a text message",
+            "type": "main",
             "index": 0
           }
         ]
@@ -215,11 +167,11 @@
     "executionOrder": "v1",
     "binaryMode": "separate"
   },
-  "versionId": "4c99aa7b-66ed-4770-8725-fc6f0d474905",
+  "versionId": "6c9b428d-724b-455b-a05c-6f2d08157518",
   "meta": {
     "templateCredsSetupCompleted": true,
     "instanceId": "969257b09ad2942bbaff2e2288304f4969030574d109cdeca05bf11f630884df"
   },
-  "id": "ZB0fMBPXx06A24L0",
+  "id": "QEKI1dPDW3VPsECR",
   "tags": []
 }
