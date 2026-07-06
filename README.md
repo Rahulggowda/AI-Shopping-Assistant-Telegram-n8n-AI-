@@ -1,167 +1,265 @@
-# 📚 AI Learning Path Generator
+# 🛍️ AI Shopping Assistant (Telegram + n8n + AI)
 
-An AI-powered **Learning Path Generator** built with **n8n** that automatically creates personalized learning roadmaps based on a user's learning goal. The workflow researches relevant resources, generates a structured learning plan, stores it in Google Docs, and schedules daily learning sessions in Google Calendar.
-
-This project demonstrates how workflow automation and generative AI can be combined to create a smart educational assistant.
+An AI-powered Shopping Assistant built with **n8n**, **Telegram**, and **Large Language Models (LLMs)** that helps users search for products using natural language. The assistant fetches real-time product information from Amazon and provides personalized recommendations directly inside Telegram.
 
 ---
 
-## 🚀 Features
+# 📌 Project Overview
 
-* 🎯 Accepts a user's learning goal through a chat interface
-* 🤖 Uses Google Gemini to generate a personalized learning roadmap
-* 🔍 Researches high-quality learning resources using SerpAPI
-* 📄 Creates a Google Docs document containing the complete learning plan
-* 📝 Updates the document with structured day-wise content
-* 📅 Automatically schedules learning sessions in Google Calendar
-* ⚡ Fully automated workflow built using n8n
+Online shopping often overwhelms users with hundreds of product options, making it difficult to compare prices, ratings, and features.
 
----
+This project solves that problem by creating an intelligent shopping assistant that:
 
-## 🛠️ Tech Stack
+* 🔍 Understands natural language product queries
+* 💬 Works directly inside Telegram
+* 🤖 Uses AI to interpret user intent
+* 🛒 Fetches live Amazon product data
+* ⭐ Returns the top relevant products with ratings and prices
+* 👕 Provides personalized shopping and fashion recommendations
 
-* **n8n** – Workflow automation platform
-* **Google Gemini 2.0 Flash** – AI model for planning and reasoning
-* **SerpAPI** – Web search for learning resources
-* **Google Docs API** – Document creation and updates
-* **Google Calendar API** – Event scheduling
+Everything happens within Telegram, eliminating the need to browse multiple shopping websites.
 
 ---
 
-## 🏗️ Workflow Overview
+# 🚀 Features
 
-```text
-Chat Trigger
-      │
-      ▼
-AI Agent (Google Gemini)
-      │
-      ├── Research Resources (SerpAPI)
-      │
-      ├── Create Google Document
-      │
-      ├── Update Document with Learning Plan
-      │
-      └── Create Google Calendar Events
-```
+* 📱 Telegram Bot Integration
+* 🤖 AI-powered Product Search
+* 💬 Text-based Shopping Queries
+* 🎤 Voice Message Support (Future Enhancement)
+* 🛍️ Real-time Amazon Product Search
+* ⭐ Product Ratings
+* 💰 Live Pricing
+* 👔 Personalized Fashion Recommendations
+* ⚡ Instant Responses
+* 🔄 Automated Workflow using n8n
 
 ---
 
-## ⚙️ How It Works
+# 🛠️ Tech Stack
 
-1. The user enters a learning goal (for example, "Learn Full Stack Development in 60 days").
-2. Google Gemini analyzes the request and generates a structured learning roadmap.
-3. SerpAPI searches for relevant tutorials, documentation, and learning resources.
-4. A Google Doc is created to store the complete learning plan.
-5. The generated roadmap is written into the document.
-6. Daily learning sessions are automatically scheduled in Google Calendar.
-
----
-
-## 📂 Project Structure
-
-```text
-learning-path-generator/
-│── workflow.json
-│── README.md
-│── screenshots/
-│    ├── workflow.png
-│    ├── google-doc.png
-│    └── calendar.png
-```
-
----
-
-## 🚀 Getting Started
-
-### Prerequisites
+### Workflow Automation
 
 * n8n
-* Google Account
-* Google Docs API credentials
-* Google Calendar API credentials
-* SerpAPI API Key
-* Google Gemini API Key
 
-### Installation
+### AI Model
 
-1. Clone this repository.
+* Google Gemini
+* Claude (Optional)
 
-```bash
-git clone https://github.com/your-username/learning-path-generator.git
+### Messaging Platform
+
+* Telegram Bot API
+
+### Data Source
+
+* Amazon India
+* Scraper API
+
+### Integration
+
+* HTTP Request Node
+
+---
+
+# 🏗️ Workflow Architecture
+
+```text
+User (Telegram)
+        │
+        ▼
+Telegram Trigger
+        │
+        ▼
+AI Agent (Gemini / Claude)
+        │
+        ▼
+Extract Product Query
+        │
+        ▼
+HTTP Request
+        │
+        ▼
+Scraper API
+        │
+        ▼
+Amazon India
+        │
+        ▼
+Product Results
+        │
+        ▼
+AI Formats Response
+        │
+        ▼
+Telegram Reply
 ```
 
-2. Open n8n.
-
-3. Import the `workflow.json` file.
-
-4. Configure all required API credentials.
-
-5. Run the workflow.
-
 ---
 
-## 📸 Screenshots
+# 📂 Project Structure
 
-Add screenshots showing:
-
-* Complete n8n workflow
-* AI-generated Google Document
-* Google Calendar events
-* Chat interface (optional)
-
----
-
-## 💡 Example
-
-**Input**
-
-```
-Learn Python for AI in 30 days.
+```text
+ai-shopping-assistant/
+│
+├── README.md
+├── workflow/
+│   └── ai-shopping-assistant.json
+├── screenshots/
+├── docs/
+└── LICENSE
 ```
 
-**Output**
+---
 
-* A 30-day learning roadmap
-* Recommended courses and documentation
-* Google Docs study plan
-* Daily Google Calendar schedule
+# ⚙️ How It Works
+
+## Step 1 – Configure Telegram Bot
+
+* Open Telegram.
+* Search for **BotFather**.
+* Create a new bot using `/newbot`.
+* Copy the Bot Token.
+* Add the Telegram Trigger node in n8n.
+* Connect your bot using the token.
 
 ---
 
-## 🔒 Security
+## Step 2 – Add an AI Agent
 
-* API keys and credentials are not included in this repository.
-* Configure your own credentials inside n8n before running the workflow.
+Configure an AI model such as **Google Gemini** or **Claude**.
+
+The AI agent:
+
+* Understands user intent
+* Extracts product requirements
+* Generates structured search queries
+* Formats responses
+
+Example:
+
+**User Input**
+
+```
+Red shoes under ₹2000
+```
+
+The AI extracts:
+
+* Product: Red Shoes
+* Budget: ₹2000
 
 ---
 
-## 🔮 Future Enhancements
+## Step 3 – Search Products
 
-* Learning progress tracking
-* Weekly progress reports
-* Email reminders
-* PDF roadmap export
-* Support for multiple AI models
-* Notion integration
-* Personalized quizzes and assessments
+Use the **HTTP Request** node to call the **Scraper API**.
+
+The API retrieves:
+
+* Product Name
+* Price
+* Rating
+* Product URL
+* Image
+* Availability
+
+from **Amazon India** in real time.
 
 ---
 
-## 🤝 Contributing
+## Step 4 – Send Response
 
-Contributions, suggestions, and improvements are welcome. Feel free to fork this repository and submit a pull request.
+The AI formats the retrieved products into a clean and readable message.
+
+Example:
+
+```
+Top 5 Results
+
+1. Puma Running Shoes
+₹1,899
+⭐ 4.5
+
+2. Adidas Sneakers
+₹1,999
+⭐ 4.4
+
+3. Campus Shoes
+₹1,699
+⭐ 4.3
+```
+
+The formatted response is sent back to the user through Telegram.
 
 ---
 
-## 📄 License
+# 📷 Screenshots
+
+Add screenshots inside the `screenshots` folder.
+
+Example:
+
+```markdown
+![Telegram Bot](screenshots/telegram-bot.png)
+
+![Workflow](screenshots/workflow.png)
+
+![Response](screenshots/result.png)
+```
+
+---
+
+# 💬 Example Queries
+
+* Running shoes under ₹3000
+* Red shirt under ₹2000
+* Best smartwatch below ₹5000
+* Wireless earbuds under ₹2500
+* Formal shoes for men
+* Black hoodie for women
+* Gaming mouse under ₹1500
+
+---
+
+# 🌟 Future Enhancements
+
+* 🎤 Voice Search
+* 🖼️ Image-based Product Search
+* ❤️ Wishlist Support
+* 🛒 Cart Suggestions
+* 💳 Price Drop Alerts
+* 📈 Product Comparison
+* 🧠 Personalized Shopping History
+* 🏷️ Coupon Recommendations
+* 🌐 Multi-store Search (Amazon, Flipkart, Myntra)
+
+---
+
+# 🤝 Contributing
+
+Contributions are welcome.
+
+1. Fork the repository.
+2. Create a new branch.
+3. Commit your changes.
+4. Push your branch.
+5. Open a Pull Request.
+
+---
+
+# 📄 License
 
 This project is licensed under the MIT License.
 
 ---
 
-## 👨‍💻 Author
+# 👨‍💻 Author
 
-**Rahul Gowda**
+**Rahul G Gowda**
 
-If you found this project helpful, consider giving it a ⭐ on GitHub.
+GitHub: https://github.com/Rahulggowda
+
+---
+
+⭐ If you found this project useful, consider giving it a star on GitHub!
